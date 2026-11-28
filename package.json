@@ -1,0 +1,21 @@
+{
+  "name": "pikax",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Pikachu Volleyball Enhancement Client - modular local analysis and experiment client",
+  "type": "module",
+  "main": "src/pikax/index.js",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test",
+    "verify:chrome": "node scripts/verify-chrome.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "jsdom": "^26.0.0"
+  },
+  "license": "UNLICENSED"
+}

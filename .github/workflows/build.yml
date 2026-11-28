@@ -1,0 +1,47 @@
+name: Build and Test
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Test and build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build console bundle
+        run: npm run build
+
+      - name: Verify bundle artifact
+        run: |
+          test -s dist/pikax-console.js
+          grep -q "window.PikaX" dist/pikax-console.js
+          wc -c dist/pikax-console.js
+
+      - name: Upload bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: pikax-console
+          path: dist/pikax-console.js
+          if-no-files-found: error

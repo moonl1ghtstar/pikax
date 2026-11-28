@@ -1,0 +1,470 @@
+/*
+ * styles.css - Shadow-DOM styles for the PikaX ClickGUI.
+ *
+ * All selectors are scoped inside the shadow root, so the host game's canvas,
+ * fonts, and global styles are untouched. The palette uses the fixed brand
+ * colors (charcoal #17181D, electric purple #7138DD, white #FFFFFF) with thin
+ * borders and flat surfaces. No gradients or glow effects are used.
+ */
+
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+:host([data-pikax-open="true"]) {
+  display: flex;
+}
+
+.pikax-root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.pikax-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 10, 13, 0.5);
+  pointer-events: auto;
+}
+
+.pikax-window {
+  position: absolute;
+  width: 760px;
+  height: 560px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
+  background: #17181d;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.pikax-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  padding: 0 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #1b1c22;
+  cursor: grab;
+  user-select: none;
+}
+
+.pikax-header.is-dragging {
+  cursor: grabbing;
+}
+
+.pikax-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pikax-logo {
+  width: 30px;
+  height: 24px;
+  flex: 0 0 auto;
+}
+
+.pikax-brand-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.pikax-version {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+
+.pikax-header-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pikax-active-count {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+  white-space: nowrap;
+}
+
+.pikax-close {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pikax-close:hover {
+  border-color: #7138dd;
+  color: #ffffff;
+}
+
+.pikax-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.pikax-sidebar {
+  width: 156px;
+  flex: 0 0 156px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 10px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  background: #15161a;
+  overflow-y: auto;
+}
+
+.pikax-category {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.65);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pikax-category:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+}
+
+.pikax-category.is-active {
+  background: rgba(113, 56, 221, 0.18);
+  border-color: rgba(113, 56, 221, 0.55);
+  color: #ffffff;
+}
+
+.pikax-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pikax-content-header {
+  padding: 18px 20px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.pikax-content-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.pikax-content-description {
+  margin: 5px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.pikax-list {
+  flex: 1;
+  min-height: 0;
+  padding: 14px 20px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pikax-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  background: #1d1e25;
+}
+
+.pikax-card:hover {
+  border-color: rgba(113, 56, 221, 0.45);
+}
+
+.pikax-card[data-state="enabled"] {
+  border-color: rgba(113, 56, 221, 0.7);
+}
+
+.pikax-card[data-state="unavailable"] {
+  background: #191a1f;
+}
+
+.pikax-card-info {
+  min-width: 0;
+}
+
+.pikax-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.pikax-card-name {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pikax-status {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.pikax-status[data-status="enabled"] {
+  color: #c9b4ff;
+  border-color: rgba(113, 56, 221, 0.6);
+  background: rgba(113, 56, 221, 0.16);
+}
+
+.pikax-status[data-status="unavailable"] {
+  color: rgba(255, 255, 255, 0.38);
+}
+
+.pikax-card-description {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.52);
+}
+
+.pikax-card-reason {
+  margin: 7px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #a98ee8;
+}
+
+.pikax-toggle {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 22px;
+  margin-top: 2px;
+  padding: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: #26272e;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.pikax-toggle.is-on {
+  background: #7138dd;
+  border-color: #7138dd;
+}
+
+.pikax-toggle:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pikax-toggle-knob {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  transform: translateX(0);
+  transition: transform 120ms ease;
+}
+
+.pikax-toggle.is-on .pikax-toggle-knob {
+  transform: translateX(18px);
+}
+
+.pikax-empty {
+  padding: 28px 18px;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.pikax-settings-toolbar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.pikax-secondary {
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.pikax-secondary:hover {
+  border-color: #7138dd;
+  color: #ffffff;
+}
+
+.pikax-settings-group {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  background: #1d1e25;
+  overflow: hidden;
+}
+
+.pikax-settings-group-title {
+  margin: 0;
+  padding: 11px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: #1b1c22;
+}
+
+.pikax-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 12px;
+}
+
+.pikax-setting-row:first-of-type {
+  border-top: 0;
+}
+
+.pikax-setting-label {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.pikax-setting-control {
+  width: 150px;
+  max-width: 45%;
+  padding: 6px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 5px;
+  background: #15161a;
+  color: #ffffff;
+  font: inherit;
+  font-size: 12px;
+}
+
+.pikax-setting-control:focus {
+  outline: none;
+  border-color: #7138dd;
+}
+
+.pikax-setting-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: #7138dd;
+  cursor: pointer;
+}
+
+.pikax-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+  padding: 0 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #15161a;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.pikax-footer-hint {
+  white-space: nowrap;
+}
+
+.pikax-adapter[data-connected="true"] {
+  color: #c9b4ff;
+}
+
+@media (max-width: 640px) {
+  .pikax-window {
+    width: calc(100vw - 16px);
+    height: calc(100vh - 16px);
+    max-width: none;
+    max-height: none;
+  }
+
+  .pikax-body {
+    flex-direction: column;
+  }
+
+  .pikax-sidebar {
+    width: auto;
+    flex: 0 0 auto;
+    flex-direction: row;
+    padding: 8px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .pikax-category {
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .pikax-content-header {
+    padding: 14px 14px 10px;
+  }
+
+  .pikax-list {
+    padding: 12px 14px 16px;
+  }
+
+  .pikax-footer-hint {
+    display: none;
+  }
+}

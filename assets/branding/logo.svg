@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 304 96" role="img" aria-labelledby="pikax-logo-title pikax-logo-desc">
+  <title id="pikax-logo-title">PikaX</title>
+  <desc id="pikax-logo-desc">Geometric PX monogram with an electric purple diagonal accent and the PIKAX wordmark.</desc>
+
+  <g fill="#17181D">
+    <!-- P monogram -->
+    <path fill-rule="evenodd" d="M8 22H52C66 22 74 30 74 42C74 54 66 62 52 62H26V80H8V22ZM26 36V50H52C56 50 58 47 58 42C58 37 56 36 52 36H26Z"/>
+
+    <!-- X monogram: charcoal diagonal -->
+    <path d="M86 22H98L120 80H108Z"/>
+
+    <!-- PIKAX wordmark -->
+    <path fill-rule="evenodd" d="M140 31H158C167 31 171 35 171 43C171 51 167 55 158 55H147V65H140V31ZM147 38V48H157C161 48 163 46 163 43C163 40 161 38 157 38H147Z"/>
+    <path d="M178 31H185V65H178Z"/>
+    <path d="M192 31H199V45L211 31H220L205 48L221 65H211L199 51V65H192Z"/>
+    <path fill-rule="evenodd" d="M228 65L240 31H249L261 65H253L250 57H239L236 65H228ZM241 50H248L245 41L241 50Z"/>
+    <path d="M268 31H276L282 42L288 31H296L286 48L297 65H289L282 53L275 65H267L278 48Z"/>
+  </g>
+
+  <!-- Electric purple diagonal point -->
+  <path d="M108 22H120L98 80H86Z" fill="#7138DD"/>
+</svg>
